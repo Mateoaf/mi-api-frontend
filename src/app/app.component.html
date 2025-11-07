@@ -1,0 +1,43 @@
+<h1>¡Mi API de Spring Boot Conectada!</h1>
+<app-login></app-login>
+<hr>
+
+<!-- Formulario para CREAR CATEGORÍAS -->
+<app-categoria-form (categoriaCreada)="cargarCategorias()"></app-categoria-form>
+
+<hr>
+
+<!-- Formulario para CREAR/EDITAR PRODUCTOS -->
+<!-- Aquí le pasamos el producto seleccionado ([productoAEditar]) -->
+<!-- Y escuchamos sus "gritos" (formularioGuardado) y (edicionCancelada) -->
+<app-producto-form 
+  (formularioGuardado)="onFormularioGuardado()"
+  (edicionCancelada)="onEdicionCancelada()"
+  [categorias]="categorias"
+  [productoAEditar]="productoSeleccionado"> 
+</app-producto-form>
+
+<hr>
+
+<h2>Lista de Productos</h2>
+
+<!-- La lista donde se ven los resultados -->
+<ul>
+  <li *ngFor="let producto of productos">
+    
+    <!-- Datos del producto -->
+    <strong>{{ producto.nombre }}</strong>
+    ({{ producto.precio | currency:'EUR' }}) - 
+    Categoría: {{ producto.categoria.nombre }}
+
+    <!-- Botón de Borrar -->
+    <button (click)="onDelete(producto.id)" style="margin-left: 10px; color: red;">
+      Borrar
+    </button>
+    
+    <!-- ¡El botón de Editar! -->
+    <button (click)="onEditar(producto)" style="margin-left: 10px;">
+      Editar
+    </button>
+  </li>
+</ul>

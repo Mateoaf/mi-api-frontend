@@ -1,0 +1,41 @@
+<div class="form-container" *ngIf="authService.isLoggedIn()">
+  
+  <!-- 1. Cambiamos el título dinámicamente -->
+  <h3 *ngIf="!modoEdicion">Crear Nuevo Producto</h3>
+  <h3 *ngIf="modoEdicion">Editar Producto</h3>
+
+  <form (submit)="onSubmit()">
+    
+    <!-- 2. Todos los [(ngModel)] ahora apuntan a 'modeloFormulario' -->
+    <div>
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" [(ngModel)]="modeloFormulario.nombre" name="nombre" required>
+    </div>
+
+    <div>
+      <label for="precio">Precio:</label>
+      <input type="number" id="precio" [(ngModel)]="modeloFormulario.precio" name="precio" required>
+    </div>
+
+    <div>
+      <label for="categoria">Categoría:</label>
+      <select id="categoria" [(ngModel)]="modeloFormulario.categoriaId" name="categoriaId" required>
+        <option [ngValue]="null" disabled>-- Selecciona una categoría --</option>
+        <option *ngFor="let cat of categorias" [ngValue]="cat.id">
+          {{ cat.nombre }}
+        </option>
+      </select>
+    </div>
+    <div class="button-group">
+    <!-- 3. Botones dinámicos -->
+    <button type="submit" *ngIf="!modoEdicion">Crear Producto</button>
+    <button type="submit" *ngIf="modoEdicion">Actualizar Producto</button>
+    
+    <!-- 4. Botón de Cancelar (solo en modo edición) -->
+    <button type="button" (click)="cancelarEdicion()" *ngIf="modoEdicion" style="margin-left: 10px;">
+      Cancelar
+    </button>
+    </div>
+  </form>
+
+</div>

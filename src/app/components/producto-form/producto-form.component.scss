@@ -1,0 +1,32 @@
+/* 1. Importamos las variables de color */
+@import '../../../variables';
+
+/* 2. Estilos locales para esta tarjeta */
+.form-container {
+  padding: 20px;
+  background-color: $color-fondo-tarjeta;
+  border-radius: 8px;
+  border: 1px solid $color-borde;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  /* Hacemos que los botones de abajo se vean bien */
+  .button-group {
+    display: flex;
+    gap: 10px;
+
+    button {
+      width: 100%; // Cada botón ocupa el 50% (por el gap)
+    }
+  }
+}

@@ -1,0 +1,13 @@
+
+<div class="form-container" *ngIf="authService.isLoggedIn()">
+  
+  <h3>Crear Nueva Categoría</h3>
+  <form (submit)="onSubmit()">
+    <div>
+      <label for="cat-nombre">Nombre:</label>
+      <input type="text" id="cat-nombre" [(ngModel)]="nombreCategoria" name="cat-nombre" required>
+      <button type="submit">Crear Categoría</button>
+    </div>
+  </form>
+
+</div>

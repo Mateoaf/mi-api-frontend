@@ -1,0 +1,35 @@
+@import '../../../variables';
+/* ----- ESTILOS SOLO PARA EL LOGIN ----- */
+
+/* La magia de SCSS: anidación.
+   Todas estas reglas solo se aplican dentro de .login-container */
+
+.login-container {
+  padding: 20px;
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  border: 1px solid #444;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; // Espacio entre elementos
+  }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  /* Hacemos que el botón ocupe todo el ancho */
+  button {
+    width: 100%;
+  }
+
+  .error-message {
+    color: #f44336; /* Rojo error */
+    text-align: center;
+    margin: 0;
+  }
+}
